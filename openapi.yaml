@@ -30116,7 +30116,7 @@ components:
                     type: string
                 kind:
                     type: string
-                    description: work | pbl
+                    description: work | pbl | peer_review
                 workId:
                     type: string
                 courseId:

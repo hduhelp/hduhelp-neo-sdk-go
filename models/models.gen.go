@@ -9122,7 +9122,7 @@ type ChaoxingHomeworkItem struct {
 	Grading string `json:"grading"`
 	Id      string `json:"id"`
 
-	// Kind work | pbl
+	// Kind work | pbl | peer_review
 	Kind string `json:"kind"`
 
 	// Phase upcoming | active | ended | unknown
