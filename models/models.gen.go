@@ -11227,6 +11227,38 @@ type FirstBook struct {
 	BorrowTime *int64  `json:"borrowTime,omitempty"`
 }
 
+// FitnessRecord defines model for FitnessRecord.
+type FitnessRecord struct {
+	// Result A snapshot from the personal fitness calculator.
+	Result    FitnessResult `json:"result"`
+	UpdatedAt string        `json:"updatedAt"`
+	Year      int32         `json:"year"`
+}
+
+// FitnessRecordListResponseBody defines model for FitnessRecordListResponseBody.
+type FitnessRecordListResponseBody struct {
+	Code int64           `json:"code"`
+	Data []FitnessRecord `json:"data"`
+	Msg  string          `json:"msg"`
+}
+
+// FitnessRecordResponseBody defines model for FitnessRecordResponseBody.
+type FitnessRecordResponseBody struct {
+	Code int64         `json:"code"`
+	Data FitnessRecord `json:"data"`
+	Msg  string        `json:"msg"`
+}
+
+// FitnessResult A snapshot from the personal fitness calculator.
+type FitnessResult struct {
+	Gender string `json:"gender"`
+	Grade  string `json:"grade"`
+
+	// Measurements Height and jumps in cm, weight in kg, running times in seconds, lung capacity in ml.
+	Measurements map[string]float64 `json:"measurements"`
+	TotalScore   float64            `json:"totalScore"`
+}
+
 // FlatReadData defines model for FlatReadData.
 type FlatReadData struct {
 	BookName                *string     `json:"bookName,omitempty"`
@@ -18995,6 +19027,12 @@ type SaveDraftRequestBody struct {
 	Payload *string `json:"payload,omitempty"`
 }
 
+// SaveFitnessRecordRequestBody defines model for SaveFitnessRecordRequestBody.
+type SaveFitnessRecordRequestBody struct {
+	// Result A snapshot from the personal fitness calculator.
+	Result FitnessResult `json:"result"`
+}
+
 // SaveNotificationTopicOverrideRequestBody defines model for SaveNotificationTopicOverrideRequestBody.
 type SaveNotificationTopicOverrideRequestBody struct {
 	ExpirySeconds *int64       `json:"expiry_seconds,omitempty"`
@@ -25200,6 +25238,9 @@ type KnowledgeServiceKnowledgeServiceChatJSONRequestBody = ServiceChatRequestBod
 
 // LibraryBookingServiceCreateBookingJSONRequestBody defines body for LibraryBookingServiceCreateBooking for application/json ContentType.
 type LibraryBookingServiceCreateBookingJSONRequestBody = CreateBookingRequestBody
+
+// FitnessServiceSaveFitnessRecordJSONRequestBody defines body for FitnessServiceSaveFitnessRecord for application/json ContentType.
+type FitnessServiceSaveFitnessRecordJSONRequestBody = SaveFitnessRecordRequestBody
 
 // NotificationSettingsServiceReportNotificationDeviceJSONRequestBody defines body for NotificationSettingsServiceReportNotificationDevice for application/json ContentType.
 type NotificationSettingsServiceReportNotificationDeviceJSONRequestBody = NotificationDeviceRequestBody

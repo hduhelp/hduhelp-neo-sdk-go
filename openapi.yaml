@@ -19199,6 +19199,53 @@ paths:
                             schema:
                                 $ref: '#/components/schemas/SeatSearchResponseBody'
             x-hduhelp-http: {'requires_user': false, 'auth': 'bearer'}
+    /hduhelp-neo/me/fitness-records:
+        get:
+            tags:
+                - FitnessService
+            summary: 查询我的体测记录
+            description: 按体测年份从新到旧返回自行计分保存的记录。
+            operationId: FitnessService_ListFitnessRecords
+            security:
+                - NativeSessionAuth: []
+            responses:
+                "200":
+                    description: Successful response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/FitnessRecordListResponseBody'
+            x-hduhelp-http: {'auth': 'native_session'}
+    /hduhelp-neo/me/fitness-records/{year}:
+        put:
+            tags:
+                - FitnessService
+            summary: 保存我的体测记录
+            description: 保存体测计分结果；同一账号同一年份的记录会被更新。
+            operationId: FitnessService_SaveFitnessRecord
+            security:
+                - NativeSessionAuth: []
+            parameters:
+                - name: year
+                  in: path
+                  required: true
+                  schema:
+                    type: integer
+                    format: int32
+            requestBody:
+                required: true
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/SaveFitnessRecordRequestBody'
+            responses:
+                "200":
+                    description: Successful response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/FitnessRecordResponseBody'
+            x-hduhelp-http: {'auth': 'native_session', 'request_body_required': true}
     /hduhelp-neo/me/notification-channels/{provider}/test:
         post:
             tags:
@@ -33325,6 +33372,72 @@ components:
                 borrowTime:
                     type: integer
                     format: int64
+        FitnessRecord:
+            required:
+                - year
+                - result
+                - updatedAt
+            type: object
+            properties:
+                year:
+                    type: integer
+                    format: int32
+                result:
+                    $ref: '#/components/schemas/FitnessResult'
+                updatedAt:
+                    type: string
+        FitnessRecordListResponseBody:
+            required:
+                - data
+                - code
+                - msg
+            type: object
+            properties:
+                data:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/FitnessRecord'
+                code:
+                    type: integer
+                    format: int64
+                msg:
+                    type: string
+        FitnessRecordResponseBody:
+            required:
+                - data
+                - code
+                - msg
+            type: object
+            properties:
+                data:
+                    $ref: '#/components/schemas/FitnessRecord'
+                code:
+                    type: integer
+                    format: int64
+                msg:
+                    type: string
+        FitnessResult:
+            required:
+                - gender
+                - grade
+                - totalScore
+                - measurements
+            type: object
+            properties:
+                gender:
+                    type: string
+                grade:
+                    type: string
+                totalScore:
+                    type: number
+                    format: double
+                measurements:
+                    type: object
+                    additionalProperties:
+                        type: number
+                        format: double
+                    description: Height and jumps in cm, weight in kg, running times in seconds, lung capacity in ml.
+            description: A snapshot from the personal fitness calculator.
         FlatReadData:
             type: object
             properties:
@@ -47416,6 +47529,13 @@ components:
                     description: JSON 字符串
                 note:
                     type: string
+        SaveFitnessRecordRequestBody:
+            required:
+                - result
+            type: object
+            properties:
+                result:
+                    $ref: '#/components/schemas/FitnessResult'
         SaveNotificationTopicOverrideRequestBody:
             type: object
             properties:
@@ -51343,6 +51463,7 @@ tags:
     - name: EmptyScheduleService
     - name: FeedService
     - name: FeedbackService
+    - name: FitnessService
     - name: GraduateService
       description: |-
         GraduateService 研究生上下文:读研究生管理系统(xsdgradms),提供研究生学籍/导师/成绩基础数据。

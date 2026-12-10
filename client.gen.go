@@ -17,6 +17,7 @@ import (
 	"github.com/hduhelp/hduhelp-neo-sdk-go/service/emptyschedule"
 	"github.com/hduhelp/hduhelp-neo-sdk-go/service/feed"
 	"github.com/hduhelp/hduhelp-neo-sdk-go/service/feedback"
+	"github.com/hduhelp/hduhelp-neo-sdk-go/service/fitness"
 	"github.com/hduhelp/hduhelp-neo-sdk-go/service/graduate"
 	"github.com/hduhelp/hduhelp-neo-sdk-go/service/groupchat"
 	"github.com/hduhelp/hduhelp-neo-sdk-go/service/health"
@@ -55,6 +56,7 @@ type Client struct {
 	EmptySchedule             *emptyschedule.Service
 	Feed                      *feed.Service
 	Feedback                  *feedback.Service
+	Fitness                   *fitness.Service
 	Graduate                  *graduate.Service
 	GroupChat                 *groupchat.Service
 	Health                    *health.Service
@@ -90,6 +92,7 @@ func attachServices(c *Client) {
 	c.EmptySchedule = emptyschedule.NewService(c.config)
 	c.Feed = feed.NewService(c.config)
 	c.Feedback = feedback.NewService(c.config)
+	c.Fitness = fitness.NewService(c.config)
 	c.Graduate = graduate.NewService(c.config)
 	c.GroupChat = groupchat.NewService(c.config)
 	c.Health = health.NewService(c.config)
