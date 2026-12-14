@@ -931,6 +931,46 @@ func (s *Service) StudentExam(ctx context.Context, req *StudentExamReq, opts ...
 	return resp, err
 }
 
+// ListChaoxingExamReq is the request for ListChaoxingExam.
+type ListChaoxingExamReq struct {
+	pathParams  map[string]string
+	queryParams map[string]string
+	headers     map[string]string
+	body        any
+}
+
+// ListChaoxingExamReqBuilder builds a ListChaoxingExamReq with a fluent setter per field.
+type ListChaoxingExamReqBuilder struct{ req *ListChaoxingExamReq }
+
+// NewListChaoxingExamReqBuilder creates a request builder for ListChaoxingExam.
+func NewListChaoxingExamReqBuilder() *ListChaoxingExamReqBuilder {
+	return &ListChaoxingExamReqBuilder{req: &ListChaoxingExamReq{pathParams: map[string]string{}, queryParams: map[string]string{}, headers: map[string]string{}}}
+}
+
+// Build finalizes the request.
+func (b *ListChaoxingExamReqBuilder) Build() *ListChaoxingExamReq { return b.req }
+
+// ListChaoxingExamResp is the response for ListChaoxingExam.
+type ListChaoxingExamResp struct {
+	core.APIResp `json:"-"`
+	core.CodeMsg
+	Data []models.ChaoxingExamItem `json:"data"`
+}
+
+// ListChaoxingExam: 查询本人学习通考试
+func (s *Service) ListChaoxingExam(ctx context.Context, req *ListChaoxingExamReq, opts ...core.RequestOption) (*ListChaoxingExamResp, error) {
+	resp := &ListChaoxingExamResp{}
+	err := s.config.Do(ctx, &core.APIReq{
+		HTTPMethod:   "GET",
+		PathTemplate: "/hduhelp-neo/academic/exam/chaoxing",
+		PathParams:   req.pathParams,
+		QueryParams:  req.queryParams,
+		Headers:      req.headers,
+		Body:         req.body,
+	}, resp, opts...)
+	return resp, err
+}
+
 // DailyExamReq is the request for DailyExam.
 type DailyExamReq struct {
 	pathParams  map[string]string

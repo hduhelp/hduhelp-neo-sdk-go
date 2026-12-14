@@ -9111,6 +9111,27 @@ type ChangePhoneRequestBody struct {
 	NewPhoneArea *string `json:"newPhoneArea,omitempty"`
 }
 
+// ChaoxingExamItem defines model for ChaoxingExamItem.
+type ChaoxingExamItem struct {
+	AnswerStatus string `json:"answerStatus"`
+	Duration     string `json:"duration"`
+	ExamStatus   string `json:"examStatus"`
+	Method       string `json:"method"`
+
+	// Number 编号按上游文本返回，保留前导零
+	Number    string `json:"number"`
+	Score     string `json:"score"`
+	TimeRange string `json:"timeRange"`
+	Title     string `json:"title"`
+}
+
+// ChaoxingExamResponseBody defines model for ChaoxingExamResponseBody.
+type ChaoxingExamResponseBody struct {
+	Code int64              `json:"code"`
+	Data []ChaoxingExamItem `json:"data"`
+	Msg  string             `json:"msg"`
+}
+
 // ChaoxingHomeworkItem defines model for ChaoxingHomeworkItem.
 type ChaoxingHomeworkItem struct {
 	ClassId    string  `json:"classId"`

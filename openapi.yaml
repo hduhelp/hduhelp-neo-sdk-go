@@ -698,6 +698,23 @@ paths:
                             schema:
                                 $ref: '#/components/schemas/StudentExamResponseBody'
             x-hduhelp-http: {'requires_user': false, 'auth': 'bearer'}
+    /hduhelp-neo/academic/exam/chaoxing:
+        get:
+            tags:
+                - AcademicService
+            summary: 查询本人学习通考试
+            description: 使用本人已绑定的学习通账号读取跨课程考试聚合页，按上游顺序返回考试时间、状态、分数等文本字段。支持原生会话及具有 academic:chaoxingexam:read 的个人令牌。未授权或授权失效时返回 40932。
+            operationId: AcademicService_ListChaoxingExam
+            security:
+                - BearerAuth: []
+            responses:
+                "200":
+                    description: Successful response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ChaoxingExamResponseBody'
+            x-hduhelp-http: {'auth': 'bearer', 'requires_user': true}
     /hduhelp-neo/academic/exam/today:
         get:
             tags:
@@ -30143,6 +30160,51 @@ components:
                 newPhoneArea:
                     type: string
                 newCode:
+                    type: string
+        ChaoxingExamItem:
+            required:
+                - number
+                - title
+                - timeRange
+                - duration
+                - examStatus
+                - answerStatus
+                - score
+                - method
+            type: object
+            properties:
+                number:
+                    type: string
+                    description: 编号按上游文本返回，保留前导零
+                title:
+                    type: string
+                timeRange:
+                    type: string
+                duration:
+                    type: string
+                examStatus:
+                    type: string
+                answerStatus:
+                    type: string
+                score:
+                    type: string
+                method:
+                    type: string
+        ChaoxingExamResponseBody:
+            required:
+                - data
+                - code
+                - msg
+            type: object
+            properties:
+                data:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/ChaoxingExamItem'
+                code:
+                    type: integer
+                    format: int64
+                msg:
                     type: string
         ChaoxingHomeworkItem:
             required:
